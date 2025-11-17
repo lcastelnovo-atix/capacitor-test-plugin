@@ -13,7 +13,7 @@ npx cap sync
 
 <docgen-index>
 
-* [`getBatteryLevel()`](#getbatterylevel)
+- [`getBatteryLevel()`](#getbatterylevel)
 
 </docgen-index>
 
@@ -28,6 +28,6 @@ getBatteryLevel() => Promise<{ level: number; }>
 
 **Returns:** <code>Promise&lt;{ level: number; }&gt;</code>
 
---------------------
+---
 
 </docgen-api>
