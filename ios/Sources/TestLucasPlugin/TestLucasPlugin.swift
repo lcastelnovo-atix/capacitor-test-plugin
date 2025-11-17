@@ -7,17 +7,11 @@ import Capacitor
  */
 @objc(TestLucasPlugin)
 public class TestLucasPlugin: CAPPlugin, CAPBridgedPlugin {
-    public let identifier = "TestLucasPlugin"
-    public let jsName = "TestLucas"
-    public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
-    ]
-    private let implementation = TestLucas()
-
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
+    @objc func getBatteryLevel(_ call: CAPPluginCall) {
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        let level = UIDevice.current.batteryLevel * 100
         call.resolve([
-            "value": implementation.echo(value)
+            "level": level
         ])
     }
 }
